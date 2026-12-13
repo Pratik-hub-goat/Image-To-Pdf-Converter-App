@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>Image to PDF Converter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand-mark">PDF</div>
+      <div>
+        <p class="eyebrow">SIMPLE · PRIVATE · FREE</p>
+        <h1>Image to PDF</h1>
+        <p class="subtitle">Turn your images into one PDF, right in your browser.</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <label class="drop-zone" id="dropZone" for="fileInput">
+        <span class="upload-icon">↑</span>
+        <strong>Choose images or drop them here</strong>
+        <span>JPG, JPEG, PNG and WEBP</span>
+        <span class="choose-button">Select images</span>
+        <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden />
+      </label>
+
+      <div class="limits">
+        <span>Up to <b>100 images</b></span>
+        <span>Maximum total size <b>200 MB</b></span>
+      </div>
+
+      <div class="selection-head">
+        <div>
+          <h2>Your images <span id="countBadge">0</span></h2>
+          <p id="sizeLabel">No images selected</p>
+        </div>
+        <button class="text-button" id="clearBtn" type="button" disabled>Clear all</button>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        Your selected images will appear here.
+      </div>
+      <div id="imageList" class="image-list" aria-live="polite"></div>
+
+      <div class="progress-wrap" id="progressWrap" hidden>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <p id="progressText">Preparing PDF…</p>
+      </div>
+
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+
+      <div class="actions">
+        <button id="convertBtn" class="primary-button" type="button" disabled>
+          Convert to PDF <span>→</span>
+        </button>
+      </div>
+      <p class="privacy-note">🔒 Your images stay on your device. Nothing is uploaded.</p>
+    </section>
+    <footer>Image to PDF Converter · Runs in your browser</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
